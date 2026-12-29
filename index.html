@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>പുന്നാഗം — കൊടുപ്പുന്ന ഗ്രാമോത്സവം DP</title>
+  <style>
+    :root {
+      --bg: #0f291e;
+      --card: #ffffff;
+      --accent: #0b8043;
+      --gold: #d4a017;
+      --text: #1b2420;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #0b261b, #174632 60%, #245c42);
+      min-height: 100vh;
+      padding: 16px;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .app {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+      text-align: center;
+    }
+    .badge-title {
+      display: inline-block;
+      background: #e8f5ee;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 4px 0;
+      font-size: 24px;
+      color: #0e3b28;
+    }
+    .subtitle {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #4a5a52;
+      line-height: 1.5;
+    }
+    .upload-box {
+      border: 2px dashed #0b8043;
+      background: #f4fbf7;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .upload-box label {
+      display: block;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    input[type="file"] {
+      margin-top: 8px;
+      max-width: 100%;
+      font-size: 13px;
+    }
+    canvas {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      border: 2px solid #d7e4dd;
+      touch-action: none;
+      cursor: grab;
+      background: #eef4f0;
+    }
+    canvas:active { cursor: grabbing; }
+    .controls {
+      display: none;
+      margin-top: 12px;
+      text-align: left;
+      background: #f7faf8;
+      padding: 12px;
+      border-radius: 12px;
+    }
+    .controls label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .hint {
+      font-size: 12px;
+      color: #5b6b63;
+      text-align: center;
+      margin-top: 6px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    button {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #downloadBtn {
+      background: var(--accent);
+      color: #fff;
+    }
+    #downloadBtn:disabled {
+      background: #a7b8af;
+      cursor: not-allowed;
+    }
+    #resetBtn {
+      background: #e3ebe6;
+      color: #1f3329;
+      flex: 0 0 auto;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #66756d;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="badge-title">കൊടുപ്പുന്ന സ്കൂൾ @ 125</div>
+    <h1>പുന്നാഗം</h1>
+    <p class="subtitle">കൊടുപ്പുന്ന ഗ്രാമോത്സവം • ഞാനും ഉണ്ട് ഒപ്പം<br>ഫോട്ടോ ചേർത്ത് നീക്കിയും സൂം ചെയ്തും DP ഡൗൺലോഡ് ചെയ്യാം</p>
+
+    <div class="upload-box">
+      <label for="upload">നിങ്ങളുടെ ഫോട്ടോ തിരഞ്ഞെടുക്കുക</label>
+      <input type="file" id="upload" accept="image/*" />
+    </div>
+
+    <canvas id="canvas" width="1080" height="1080"></canvas>
+
+    <div class="controls" id="controls">
+      <label for="zoomRange">
+        <span>സൂം (Zoom)</span>
+        <span id="zoomVal">100%</span>
